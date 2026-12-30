@@ -1,0 +1,10 @@
+node_modules/
+dist/
+android/
+.env
+.env.*
+tests/shots/
+tests/files/
+shots/
+files/
+.DS_Store

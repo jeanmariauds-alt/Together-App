@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/figtree/index.css";
+
+@custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
+
+@theme inline {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-deep: var(--deep);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-raise: var(--raise);
+  --color-accent: var(--accent);
+  --color-on: var(--on);
+  --color-one: var(--one);
+  --color-two: var(--two);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+/* Noche (predeterminado) */
+:root { --bg: #0d1030; --deep: #271c4f; --accent: #cdb8ff; --on: #1b1240; --one: #96a6ff; --two: #ffadc8;
+  --ink: #f3f0ff; --soft: #b3aed6; --line: rgb(205 190 255 / .16); --card: rgb(170 160 255 / .1); --raise: #1d1c49; --good: #8fe0bd; --bad: #ff9c9c; }
+:root[data-theme=ciruela] { --bg: #1a0f2c; --deep: #46204f; --accent: #f0b6e4; --on: #35113a; --raise: #301b45; }
+:root[data-theme=marea] { --bg: #071a2e; --deep: #123f5c; --accent: #a4d8f5; --on: #06263a; --raise: #10304a; }
+:root[data-theme=brasa] { --bg: #1d1023; --deep: #592a3b; --accent: #ffc0a8; --on: #421a16; --raise: #38202f; }
+:root[data-mode=light] { --bg: #f1effb; --deep: #ddd6f8; --accent: #5a3fc0; --on: #fff; --one: #4b5bd6; --two: #c43c74;
+  --ink: #1d1740; --soft: #5f587f; --line: rgb(70 50 140 / .16); --card: rgb(255 255 255 / .78); --raise: #fff; --good: #12734f; --bad: #b3303a; }
+:root[data-mode=light][data-theme=ciruela] { --bg: #f8eff8; --deep: #ecd3ea; --accent: #97367f; }
+:root[data-mode=light][data-theme=marea] { --bg: #ebf3f8; --deep: #cbe1ee; --accent: #1b6288; }
+:root[data-mode=light][data-theme=brasa] { --bg: #faf0ee; --deep: #f3d5cc; --accent: #a5432c; }
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; font-size: 1rem; line-height: 1.5; }
+  button, a { touch-action: manipulation; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.015em; line-height: 1.12; text-wrap: balance; }
+  input, textarea, select { font-size: 16px; } /* evita el zoom automático de iOS */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::placeholder { color: var(--soft); opacity: .75; }
+}
+
+.sky { background: linear-gradient(180deg, var(--deep), var(--bg) 420px) no-repeat, var(--bg); min-height: 100dvh; }
+.glass { background: color-mix(in srgb, var(--raise) 80%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.safe-b { padding-bottom: calc(env(safe-area-inset-bottom) + 1rem); }
+.safe-t { padding-top: calc(env(safe-area-inset-top) + .5rem); }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+@keyframes sheet { from { transform: translateY(100%) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes flip { from { transform: perspective(900px) rotateX(-70deg); opacity: 0 } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.06) } }
+@keyframes floatup { 0% { transform: translateY(0) scale(.5); opacity: 0 } 15% { opacity: 1; transform: translateY(-12vh) scale(1.15) } 100% { transform: translateY(-78vh) scale(1); opacity: 0 } }
+@keyframes breathe { 50% { opacity: .55 } }
+@keyframes drift { 50% { transform: translateY(-5px) } }
+.a-sheet { animation: sheet .32s cubic-bezier(.2,.9,.25,1) }
+.a-fade { animation: fade .25s ease-out }
+.a-flip { animation: flip .45s cubic-bezier(.2,.9,.25,1); transform-origin: top }
+.a-pop { animation: pop .4s cubic-bezier(.2,.9,.25,1) }
+.a-float { animation: floatup 2.6s ease-out forwards }
+.a-breathe { animation: breathe 2.2s ease-in-out infinite }
+.a-drift { animation: drift 6s ease-in-out infinite; transform-box: fill-box }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+}
